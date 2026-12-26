@@ -18,7 +18,7 @@ const day = (d: string) => new Intl.DateTimeFormat('de-CH', { dateStyle: 'long',
 </template>
 
 <style scoped>
-.post{width:min(760px,100% - 32px);margin:36px auto;background:var(--card);border-radius:12px;padding:clamp(20px,5vw,52px)}
+.post{width:min(760px,100% - 32px);margin:36px auto;background:var(--card);border-radius:20px;box-shadow:var(--edge);padding:clamp(20px,5vw,52px)}
 .meta{color:var(--mut);font-size:15px;margin-bottom:12px}
 .body{margin-top:20px}
 .body :deep(h2){margin:36px 0 10px;font-size:25px}.body :deep(h3){margin:24px 0 6px;font-size:19px}

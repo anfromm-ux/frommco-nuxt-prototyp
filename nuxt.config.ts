@@ -1,7 +1,7 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   modules: ['@nuxt/content'],
-  css: ['@fontsource-variable/inter/wght.css', '~/assets/css/main.css'],
+  css: ['@fontsource-variable/inter/opsz.css', '~/assets/css/main.css'],
   // Eingebautes SQLite von Node verwenden, kein nativer Zusatz nötig
   content: { experimental: { sqliteConnector: 'native' } },
   components: [{ path: '~/components', pathPrefix: false }],

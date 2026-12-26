@@ -1,18 +1,45 @@
-:root{color-scheme:light;--navy:#1a2b6d;--red:#d41317;--red-d:#b00f13;--blue:#1b52be;--night:#062a44;--bg:#f0f0f0;--card:#fff;--ink:#16202e;--mut:#4a5468;--bd:#d3d9e2;--accent:#d41317;--tint:#fdecec;--f:"Inter Variable",Helvetica,Arial,sans-serif}
-:root.dark{color-scheme:dark;--navy:#c9d8ff;--bg:#0b1626;--card:#142338;--ink:#e8eef7;--mut:#a9b8cc;--bd:#2b3f5b;--accent:#ff8a8d;--tint:#46202a}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f)}
+:root{
+  color-scheme:light;
+  --bg:#fdfdfe;--stage:#f5f6f9;--card:#fff;--ink:#141a33;--mut:#5a6179;--navy:#1a2b6d;--on-navy:#fff;--red:#d41317;--red-d:#b80f13;--accent:#c01014;
+  --bd:rgb(20 26 51/.09);--dots:rgb(20 26 51/.11);--wire:#c3c8d6;--soft:rgb(20 26 51/.055);--fill:#dfe3ee;
+  --edge:0 0 0 1px rgb(20 26 51/.07),0 1px 2px rgb(20 26 51/.06);
+  --lift:0 0 0 1px rgb(20 26 51/.08),0 2px 4px rgb(20 26 51/.04),0 10px 24px -6px rgb(20 26 51/.12);
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);
+  --gap:clamp(80px,10vw,128px);--f:"Inter Variable",Helvetica,Arial,sans-serif
+}
+:root.dark{
+  color-scheme:dark;
+  --bg:#0c0f18;--stage:#121623;--card:#1b2131;--ink:#eef0f7;--mut:#9ca4ba;--navy:#c9d5ff;--on-navy:#141a33;--accent:#ff8f92;
+  --bd:rgb(255 255 255/.1);--dots:rgb(255 255 255/.09);--wire:#3c455c;--soft:rgb(255 255 255/.07);--fill:#323b52;
+  --edge:0 0 0 1px rgb(255 255 255/.09),0 1px 2px rgb(0 0 0/.3);
+  --lift:0 0 0 1px rgb(255 255 255/.13),0 10px 24px -6px rgb(0 0 0/.6)
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
-h1,h2,h3{color:var(--navy);line-height:1.2;text-wrap:balance}
-h1{font-size:clamp(27px,3.4vw,38px);font-weight:600}
-h2{font-size:clamp(23px,2.6vw,30px);font-weight:600}
+h1,h2,h3{font-weight:600;text-wrap:balance}
+h1{font-size:clamp(30px,3.6vw,40px);line-height:1.12;letter-spacing:-.03em}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.2;letter-spacing:-.022em}
+h3{line-height:1.35;letter-spacing:-.011em}
 a{color:var(--accent)}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid #6ea8ff;outline-offset:2px}
-.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid #4f7df0;outline-offset:3px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
 .sec{padding-block:36px}
-.lead{color:var(--mut);max-width:68ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:600;font-size:16px;text-decoration:none}
-.btn:hover{background:var(--red-d)}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:20;background:#fff;padding:10px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lead{color:var(--mut);max-width:68ch;text-wrap:pretty}
+.stage{background:var(--stage);border-radius:20px;box-shadow:inset 0 0 0 1px var(--bd)}
+
+/* Knöpfe geben beim Drücken nach. .alt ist die ruhige Variante, Rot bleibt der wichtigsten Aktion. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--red);color:#fff;box-shadow:0 1px 2px rgb(120 0 0/.25),inset 0 1px rgb(255 255 255/.16);font-weight:550;font-size:15px;text-decoration:none;white-space:nowrap;user-select:none;-webkit-user-select:none;transition:transform 160ms var(--ease-out),background-color 150ms ease,box-shadow 150ms ease}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:var(--edge)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.tl{font-weight:550;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 30%,transparent);text-underline-offset:4px;transition:text-decoration-color 150ms ease}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--red-d)}.btn.alt:hover{background:var(--card);box-shadow:var(--lift)}.tl:hover{text-decoration-color:currentColor}}
+
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:30;background:var(--card);padding:10px 14px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Tastatur und Farbwechsel laufen ohne Übergang, die Klasse setzt das Layout */
+.still *,.still ::details-content{transition-duration:0s!important;transition-delay:0s!important}
+@media(prefers-reduced-motion:reduce){.btn{transition-property:background-color,box-shadow}.btn:active:not(:disabled){transform:none}}

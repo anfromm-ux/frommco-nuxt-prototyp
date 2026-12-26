@@ -1,60 +1,75 @@
 <script setup lang="ts">
 import { EDGES, NODES, href } from '~/data/site'
 
-const sel = ref<string>()
-// Auf dem Handy rücken die Systeme waagrecht zusammen, damit die Schrift lesbar bleibt
-const layout = (k: number) => {
-  const at = (n: string) => [450 + (NODES[n]!.at[0] - 450) * k, NODES[n]!.at[1]] as const
-  return {
-    nodes: Object.keys(NODES).map(name => ({ name, x: at(name)[0], y: at(name)[1], w: name.length * 11.5 + (k < 1 ? 26 : 44) })),
-    edges: EDGES.map((e) => {
-      const [x1, y1] = at(e.a)
-      const [x2, y2] = at(e.b)
-      const f = e.f ?? 0.5
-      return { ...e, x1, y1, x2, y2, x: x1 + (x2 - x1) * f, y: y1 + (y2 - y1) * f, w: e.via.length * 11 + 20 }
-    }),
-  }
+const sel = ref('KIS')
+const info = computed(() => NODES[sel.value]!)
+const links = computed(() => EDGES.filter(hot).map(e => `${e.a === sel.value ? e.b : e.a} (${e.via})`).join(', '))
+function hot(e: { a: string, b: string }) { return e.a === sel.value || e.b === sel.value }
+
+// Linien wachsen vom gewählten System aus. Bereits aktive Linien behalten ihre Richtung.
+const flipped = ref(EDGES.map(() => false))
+function select(name: string) {
+  EDGES.forEach((e, i) => { if (!hot(e)) flipped.value[i] = e.b === name })
+  sel.value = name
 }
-const maps = [{ id: 'wide', box: '60 15 790 350', ...layout(1) }, { id: 'narrow', box: '205 15 490 350', ...layout(0.57) }]
-const info = computed(() => (sel.value ? NODES[sel.value] : undefined))
-const links = computed(() => EDGES.filter(e => e.a === sel.value || e.b === sel.value).map(e => `${e.a === sel.value ? e.b : e.a} (${e.via})`).join(', '))
-const hot = (e: { a: string, b: string }) => e.a === sel.value || e.b === sel.value
+const views = (['at', 'mob'] as const).map(id => ({
+  id,
+  lines: EDGES.map((e) => {
+    const [a, b] = [NODES[e.a]![id], NODES[e.b]![id]]
+    return { x1: a[0] + '%', y1: a[1] + '%', x2: b[0] + '%', y2: b[1] + '%' }
+  }),
+}))
+type Line = (typeof views)[number]['lines'][number]
+const flip = (l: Line) => ({ x1: l.x2, y1: l.y2, x2: l.x1, y2: l.y1 })
+const pos = (a: number[], m: number[]) => ({ '--x': a[0] + '%', '--y': a[1] + '%', '--mx': m[0] + '%', '--my': m[1] + '%' })
+const mid = (a: number[], b: number[]) => [(a[0]! + b[0]!) / 2, (a[1]! + b[1]!) / 2]
 </script>
 
 <template>
-  <section class="map" aria-label="Systemlandschaft im Spital">
-    <svg v-for="m in maps" :key="m.id" :class="m.id" :viewBox="m.box" role="group" aria-label="Vernetzte Systeme eines Spitals">
-      <line v-for="e in m.edges" :key="e.a + e.b" :x1="e.x1" :y1="e.y1" :x2="e.x2" :y2="e.y2" class="edge" :class="{ on: hot(e) }" />
-      <g v-for="e in m.edges" :key="'l' + e.a + e.b" class="via" :class="{ on: hot(e) }" aria-hidden="true">
-        <rect :x="e.x - e.w / 2" :y="e.y - 13" :width="e.w" height="26" rx="13" /><text :x="e.x" :y="e.y + 1">{{ e.via }}</text>
-      </g>
-      <g
-        v-for="n in m.nodes" :key="n.name" class="node" :class="{ on: sel === n.name || (!sel && n.name === 'KIS') }" tabindex="0" role="button" :aria-pressed="sel === n.name"
-        @click="sel = n.name" @mouseenter="sel = n.name" @focus="sel = n.name" @keydown.enter="sel = n.name" @keydown.space.prevent="sel = n.name"
-      >
-        <rect :x="n.x - n.w / 2" :y="n.y - 25" :width="n.w" height="50" rx="10" /><text :x="n.x" :y="n.y + 1">{{ n.name }}</text>
-      </g>
-    </svg>
-    <div class="cap" aria-live="polite">
-      <template v-if="info">
-        <p><b>{{ sel }}.</b> {{ info.info }}<br><small>Schnittstellen: {{ links }}</small></p>
-        <NuxtLink v-if="info.path" class="btn" :to="href(info.path)">Demo öffnen</NuxtLink>
-      </template>
-      <p v-else><b>Wählen Sie ein System</b> und öffnen Sie die passende Demo.</p>
+  <div class="stage map" role="group" aria-label="Systemlandschaft im Spital. Wählen Sie ein System.">
+    <div class="net">
+      <svg v-for="v in views" :key="v.id" :class="v.id" aria-hidden="true">
+        <line v-for="(l, i) in v.lines" :key="'w' + i" v-bind="l" class="wire" />
+        <line v-for="(l, i) in v.lines" :key="'h' + i" v-bind="flipped[i] ? flip(l) : l" class="hot" :class="{ on: hot(EDGES[i]!) }" pathLength="1" />
+      </svg>
+      <span v-for="e in EDGES" :key="e.a + e.b" class="pt via" :class="{ on: hot(e) }" :style="pos(mid(NODES[e.a]!.at, NODES[e.b]!.at), mid(NODES[e.a]!.mob, NODES[e.b]!.mob))" aria-hidden="true">{{ e.via }}</span>
+      <span v-for="(n, name) in NODES" :key="name" class="pt" :style="pos(n.at, n.mob)">
+        <button class="node" :aria-pressed="sel === name" @click="select(String(name))">{{ name }}</button>
+      </span>
     </div>
-  </section>
+    <div class="cap">
+      <div aria-live="polite">
+        <Transition name="swap" mode="out-in">
+          <div :key="sel"><p>{{ info.info }}</p><small>Verbunden mit {{ links }}</small></div>
+        </Transition>
+      </div>
+      <NuxtLink v-if="info.path" class="btn alt" :to="href(info.path)">Demo öffnen</NuxtLink>
+    </div>
+  </div>
 </template>
 
 <style scoped>
-.map{padding-top:18px}svg{display:block;width:100%;max-height:400px}
-text{font:600 18px var(--f);text-anchor:middle;dominant-baseline:central;pointer-events:none;fill:var(--ink)}
-.edge{stroke:#a9b6c4;stroke-width:1.5}.edge.on{stroke:var(--accent);stroke-width:2.5}
-.via rect{fill:var(--bg);stroke:var(--bd)}.via text{font-size:14px;fill:var(--mut)}
-.via.on rect{fill:var(--tint);stroke:var(--accent)}.via.on text{fill:var(--accent)}
-.node{cursor:pointer;outline:0}.node rect{fill:var(--card);stroke:#c9d1d9;stroke-width:1.5}
-.node:hover rect,.node.on rect{fill:var(--blue);stroke:var(--blue)}.node:hover text,.node.on text{fill:#fff}
-.node:focus-visible rect{stroke:#6ea8ff;stroke-width:4}
-.cap{display:flex;align-items:center;justify-content:center;gap:24px;min-height:92px;text-align:left}.cap b{color:var(--navy)}.cap small{color:var(--mut)}.cap .btn{flex:none}
-.narrow{display:none}
-@media(max-width:600px){.wide{display:none}.narrow{display:block}.via text{font-size:15px}.cap{flex-direction:column;align-items:flex-start;gap:10px;min-height:165px;justify-content:flex-start;padding-top:12px}}
+.map{overflow:hidden}
+.net{position:relative;height:440px;background:radial-gradient(var(--dots) 1px,transparent 1.2px) center/22px 22px}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.mob{display:none}
+.wire{stroke:var(--wire);stroke-width:1.5}
+.hot{stroke:var(--navy);stroke-width:2;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 220ms var(--ease-out)}
+.hot.on{stroke-dashoffset:0;transition:stroke-dashoffset 480ms var(--ease-out)}
+.pt{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%)}
+.via{font-size:11.5px;font-weight:600;letter-spacing:.02em;line-height:1;padding:6px 8px;border-radius:7px;background:var(--stage);color:var(--mut);transition:color 200ms ease,background-color 200ms ease;pointer-events:none}
+.via.on{background:var(--navy);color:var(--on-navy)}
+.node{height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--card);box-shadow:var(--edge);color:var(--ink);font-size:15px;font-weight:550;white-space:nowrap;transition:transform 160ms var(--ease-out),background-color 150ms ease,box-shadow 150ms ease}
+.node:active{transform:scale(.97)}
+.node[aria-pressed=true]{background:var(--navy);color:var(--on-navy);box-shadow:none}
+@media(hover:hover) and (pointer:fine){.node:not([aria-pressed=true]):hover{box-shadow:var(--lift)}}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:96px;padding:18px 20px 18px 24px;background:var(--card);border-top:1px solid var(--bd)}
+.cap small{display:block;font-size:14px;color:var(--mut)}.cap .btn{flex:none}
+.swap-enter-active{transition:opacity 180ms ease,filter 180ms ease}.swap-leave-active{transition:opacity 90ms ease,filter 90ms ease}
+.swap-enter-from,.swap-leave-to{opacity:0;filter:blur(2px)}
+@media(max-width:600px){
+  .net{height:480px}.at{display:none}.mob{display:block}.pt{left:var(--mx);top:var(--my)}.node{padding:0 12px;font-size:14px}
+  .cap{flex-direction:column;align-items:flex-start;min-height:196px;padding:20px;gap:14px}
+}
+@media(prefers-reduced-motion:reduce){.hot,.hot.on{transition:none}.node{transition-property:background-color,box-shadow}.node:active{transform:none}}
 </style>

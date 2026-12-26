@@ -16,19 +16,19 @@ export const DEMOS = [
 ]
 
 export const CARDS = [
-  { path: '/patientenboard', name: 'Patientenboard', kind: 'Station 3B', text: 'Betten, Aufgaben und Hinweise der ganzen Station auf einen Blick.' },
-  { path: '/labor', name: 'Labor (LIS)', kind: 'Laborinformationssystem', text: 'Proben verfolgen, Befunde freigeben, kritische Werte sofort erkennen.' },
-  { path: '/schnittstellenmonitor', name: 'Schnittstellen', kind: 'Monitoring', text: 'HL7-, FHIR- und DICOM-Verbindungen live überwachen.' },
-  { path: '/telemedizin', name: 'Telemedizin', kind: 'Videosprechstunde', text: 'Virtuelles Wartezimmer mit Messwerten und Gespräch per Video.' },
-  { path: '/radiologie', name: 'Radiologie mit KI', kind: 'Bildbefundung', text: 'Die KI markiert Auffälligkeiten, die Radiologie entscheidet.' },
-  { path: '/abrechnung', name: 'Abrechnung', kind: 'Patientenadministration', text: 'Fälle prüfen, Rechnungen senden, Rückweisungen klären.' },
+  { sketch: 'board', path: '/patientenboard', name: 'Patientenboard', text: 'Betten, Aufgaben und Hinweise der ganzen Station auf einen Blick.' },
+  { sketch: 'labor', path: '/labor', name: 'Labor (LIS)', text: 'Proben verfolgen, Befunde freigeben, kritische Werte sofort erkennen.' },
+  { sketch: 'netz', path: '/schnittstellenmonitor', name: 'Schnittstellen', text: 'HL7-, FHIR- und DICOM-Verbindungen live überwachen.' },
+  { sketch: 'tele', path: '/telemedizin', name: 'Telemedizin', text: 'Virtuelles Wartezimmer mit Messwerten und Gespräch per Video.' },
+  { sketch: 'radio', path: '/radiologie', name: 'Radiologie mit KI', text: 'Die KI markiert Auffälligkeiten, die Radiologie entscheidet.' },
+  { sketch: 'abr', path: '/abrechnung', name: 'Abrechnung', text: 'Fälle prüfen, Rechnungen senden, Rückweisungen klären.' },
 ]
 
 export const STEPS = [
-  { name: 'Analyse & Potenzialerkennung', text: 'Wir beginnen mit einer detaillierten Analyse der aktuellen Prozesse direkt bei Ihnen vor Ort. Indem wir die Abläufe aktiv begleiten, beobachten und dokumentieren, erfassen wir die Ist-Situation präzise. Aus diesen Einblicken leiten wir konkrete Themenfelder ab, in denen ungenutztes Verbesserungspotenzial liegt.' },
-  { name: 'Zielbild & Lösungsdesign', text: 'Basierend auf den Analyseergebnissen entwerfen wir gemeinsam mit Ihrem Projektteam ein klares Soll-Konzept. Dieses Zielbild definiert, wie die optimierten Prozesse zukünftig aussehen sollen. In dieser Phase stellen wir sicher, dass die entwickelten Lösungen sowohl ambitioniert als auch realistisch umsetzbar sind.' },
-  { name: 'Implementierung & Praxisbezug', text: 'In der Umsetzungsphase werden die identifizierten Bereiche gezielt optimiert. Wir entwickeln massgeschneiderte Lösungen in enger Zusammenarbeit mit einem interdisziplinären Team aus Ihren Mitarbeitenden. Dieser praxisnahe Austausch stellt sicher, dass die neuen Prozesse von allen Berufsgruppen mitgetragen und erfolgreich im Klinikalltag verankert werden.' },
-  { name: 'Wirksamkeitsprüfung & Nachhaltigkeit', text: 'Auch nach der offiziellen Einführung der neuen Lösungen überprüfen wir deren Wirksamkeit regelmässig. Mit unseren bewährten Nachhaltigkeitskonzepten stellen wir sicher, dass die erzielten Verbesserungen dauerhaft bestehen bleiben und einen langfristigen positiven Effekt auf Ihre Klinikorganisation haben.' },
+  { tab: 'Analyse', name: 'Analyse & Potenzialerkennung', text: 'Wir beginnen mit einer detaillierten Analyse der aktuellen Prozesse direkt bei Ihnen vor Ort. Indem wir die Abläufe aktiv begleiten, beobachten und dokumentieren, erfassen wir die Ist-Situation präzise. Aus diesen Einblicken leiten wir konkrete Themenfelder ab, in denen ungenutztes Verbesserungspotenzial liegt.' },
+  { tab: 'Zielbild', name: 'Zielbild & Lösungsdesign', text: 'Basierend auf den Analyseergebnissen entwerfen wir gemeinsam mit Ihrem Projektteam ein klares Soll-Konzept. Dieses Zielbild definiert, wie die optimierten Prozesse zukünftig aussehen sollen. In dieser Phase stellen wir sicher, dass die entwickelten Lösungen sowohl ambitioniert als auch realistisch umsetzbar sind.' },
+  { tab: 'Implementierung', name: 'Implementierung & Praxisbezug', text: 'In der Umsetzungsphase werden die identifizierten Bereiche gezielt optimiert. Wir entwickeln massgeschneiderte Lösungen in enger Zusammenarbeit mit einem interdisziplinären Team aus Ihren Mitarbeitenden. Dieser praxisnahe Austausch stellt sicher, dass die neuen Prozesse von allen Berufsgruppen mitgetragen und erfolgreich im Klinikalltag verankert werden.' },
+  { tab: 'Wirksamkeit', name: 'Wirksamkeitsprüfung & Nachhaltigkeit', text: 'Auch nach der offiziellen Einführung der neuen Lösungen überprüfen wir deren Wirksamkeit regelmässig. Mit unseren bewährten Nachhaltigkeitskonzepten stellen wir sicher, dass die erzielten Verbesserungen dauerhaft bestehen bleiben und einen langfristigen positiven Effekt auf Ihre Klinikorganisation haben.' },
 ]
 
 export const FAQ = [
@@ -40,19 +40,20 @@ export const FAQ = [
   { q: 'Wo hilft KI im Spital?', a: 'Zum Beispiel bei der Bildanalyse in der Radiologie, bei Notizen zur Videosprechstunde und beim Prüfen von Rechnungen.', link: 'Zum KI-Readiness-Check', to: href('/ki-check') },
 ]
 
+/** Lage der Systeme in Prozent der Karte: `at` ab Tablet, `mob` auf dem Handy. */
 type XY = [number, number]
-export const NODES: Record<string, { at: XY, info: string, path?: string }> = {
-  KIS: { at: [450, 190], path: '/patientenboard', info: 'Das KIS ist die Drehscheibe: alle Daten laufen hier zusammen.' },
-  RIS: { at: [190, 69], path: '/radiologie', info: 'Das RIS steuert die Radiologie und liefert Aufträge an das PACS.' },
-  PACS: { at: [142, 190], path: '/radiologie', info: 'Das PACS speichert Bilder (DICOM) und teilt sie mit KIS und KI.' },
-  LIS: { at: [450, 47], path: '/labor', info: 'Das LIS meldet Laborwerte direkt in die Patientenakte.' },
-  Portal: { at: [725, 69], info: 'Das Portal gibt Patientinnen und Patienten sicheren Zugang.' },
-  'KI-Analyse': { at: [207, 322], path: '/radiologie', info: 'KI-Analyse liest Bilder aus dem PACS und liefert Hinweise zurück.' },
-  Telemedizin: { at: [515, 333], path: '/telemedizin', info: 'Telemedizin bindet Konsultationen an Portal und Akte an.' },
-  Abrechnung: { at: [757, 201], path: '/abrechnung', info: 'Die Abrechnung übernimmt Leistungen automatisch aus dem KIS.' },
+export const NODES: Record<string, { at: XY, mob: XY, info: string, path?: string }> = {
+  KIS: { at: [50, 50], mob: [50, 50], path: '/patientenboard', info: 'Das KIS ist die Drehscheibe: alle Daten laufen hier zusammen.' },
+  RIS: { at: [22, 17], mob: [18, 24], path: '/radiologie', info: 'Das RIS steuert die Radiologie und liefert Aufträge an das PACS.' },
+  PACS: { at: [10, 50], mob: [13, 50], path: '/radiologie', info: 'Das PACS speichert Bilder (DICOM) und teilt sie mit KIS und KI.' },
+  LIS: { at: [50, 13], mob: [50, 9], path: '/labor', info: 'Das LIS meldet Laborwerte direkt in die Patientenakte.' },
+  Portal: { at: [78, 17], mob: [83, 26], info: 'Das Portal gibt Patientinnen und Patienten sicheren Zugang.' },
+  'KI-Analyse': { at: [22, 83], mob: [20, 77], path: '/radiologie', info: 'KI-Analyse liest Bilder aus dem PACS und liefert Hinweise zurück.' },
+  Telemedizin: { at: [89, 50], mob: [80, 74], path: '/telemedizin', info: 'Telemedizin bindet Konsultationen an Portal und Akte an.' },
+  Abrechnung: { at: [78, 83], mob: [50, 92], path: '/abrechnung', info: 'Die Abrechnung übernimmt Leistungen automatisch aus dem KIS.' },
 }
-export const EDGES: { a: string, b: string, via: string, f?: number }[] = [
+export const EDGES: { a: string, b: string, via: string }[] = [
   { a: 'KIS', b: 'RIS', via: 'HL7' }, { a: 'KIS', b: 'LIS', via: 'HL7' }, { a: 'KIS', b: 'Portal', via: 'FHIR' },
-  { a: 'KIS', b: 'Abrechnung', via: 'API', f: 0.42 }, { a: 'KIS', b: 'KI-Analyse', via: 'FHIR' }, { a: 'KIS', b: 'Telemedizin', via: 'FHIR' },
-  { a: 'RIS', b: 'PACS', via: 'DICOM' }, { a: 'PACS', b: 'KI-Analyse', via: 'DICOM' }, { a: 'Portal', b: 'Telemedizin', via: 'API', f: 0.3 },
+  { a: 'KIS', b: 'Abrechnung', via: 'API' }, { a: 'KIS', b: 'KI-Analyse', via: 'FHIR' }, { a: 'KIS', b: 'Telemedizin', via: 'FHIR' },
+  { a: 'RIS', b: 'PACS', via: 'DICOM' }, { a: 'PACS', b: 'KI-Analyse', via: 'DICOM' }, { a: 'Portal', b: 'Telemedizin', via: 'API' },
 ]
