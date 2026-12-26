@@ -3,6 +3,9 @@ const LOCAL = ['/', '/patientenboard', '/post/kis-ris-pacs-lis-spital']
 export const LIVE = 'https://www.frommco.com'
 export const href = (path: string) => (LOCAL.includes(path) ? path : LIVE + path)
 
+/** Karte zum Quellcode auf der Startseite */
+export const REPO = { owner: 'anfromm-ux', name: 'frommco-nuxt-prototyp', text: 'Nuxt 4 + TypeScript · Quellcode dieser Testseite' }
+
 export const DEMOS = [
   { path: '/digitales-spital', name: 'Ein Tag im digitalen Spital' },
   { path: '/zeitrechner', name: 'Zeitrechner' },

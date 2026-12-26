@@ -17,7 +17,7 @@ useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({ '@
     <section id="demos">
       <h2>Sechs Demos zum Ausprobieren</h2>
       <p class="lead">Und ein ganzer Arbeitstag dazu. Alles läuft direkt im Browser.</p>
-      <DayNight class="gap" /><DemoCards class="cards" />
+      <DayNight class="gap" /><DemoCards class="cards" /><RepoCard class="cards" />
     </section>
     <section>
       <h2>In vier Schritten zur nachhaltigen Prozessoptimierung</h2>
